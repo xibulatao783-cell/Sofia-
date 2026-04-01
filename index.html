@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>for my Dearest Sia</title>
+    <style>
+        /* --- ROOT STYLE --- */
+        body {
+            margin: 0; padding: 0;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; width: 100vw;
+            background-color: #e0f2fe; /* Baby Blue */
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden; /* Para walang scrollbar */
+        }
+
+        .main-container {
+            width: 90%; max-width: 400px;
+            text-align: center; cursor: pointer;
+            z-index: 10;
+        }
+
+        /* --- ANIMATIONS --- */
+        .pop-in { animation: popIn 0.5s ease-out forwards; }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.8) translateY(20px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* --- STAGE 1: GIFT BOX (Pula/Dilaw) --- */
+        .lid { width: 180px; height: 50px; background: #f0e68c; border: 2px solid #d4c660; border-radius: 5px; margin: 0 auto; }
+        .box-body { 
+            width: 155px; height: 95px; background: #b22222; margin: -2px auto 0;
+            display: flex; justify-content: center; align-items: center; border-radius: 0 0 5px 5px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .heart-pink {
+            width: 35px; height: 35px; background: #db7093; transform: rotate(-45deg); position: relative;
+        }
+        .heart-pink::before, .heart-pink::after {
+            content: ""; width: 35px; height: 35px; background: #db7093; border-radius: 50%; position: absolute;
+        }
+        .heart-pink::before { top: -17px; left: 0; }
+        .heart-pink::after { left: 17px; top: 0; }
+
+        /* --- STAGE 2: SOBRE (Pinkish-Brown) --- */
+        #stage-2 { display: none; }
+        .envelope {
+            width: 220px; height: 140px; background: #d88a8a; border: 2px solid #a56969;
+            margin: 0 auto; border-radius: 5px; position: relative;
+            display: flex; justify-content: center; align-items: center;
+        }
+        .envelope::after {
+            content: ""; position: absolute; top: 0; left: 0;
+            border-style: solid; border-width: 70px 110px 0 110px;
+            border-color: #c57b7b transparent transparent transparent;
+        }
+        .heart-white {
+            width: 45px; height: 45px; background: white; transform: rotate(-45deg); position: relative; z-index: 2;
+        }
+        .heart-white::before, .heart-white::after {
+            content: ""; width: 45px; height: 45px; background: white; border-radius: 50%; position: absolute;
+        }
+        .heart-white::before { top: -22px; left: 0; }
+        .heart-white::after { left: 22px; top: 0; }
+
+        /* --- STAGE 3: MESSAGE & FLOWERS (Separated) --- */
+        #stage-3 { display: none; width: 100%; height: 100%; flex-direction: column; align-items: center; justify-content: center; }
+        
+        .message-card {
+            background: white; padding: 25px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); width: 85%;
+            margin-bottom: 20px; /* Space para sa flowers sa baba */
+            max-height: 60vh; overflow-y: auto;
+        }
+        .header { color: #ff4d6d; font-size: 1.8rem; font-weight: bold; margin-bottom: 15px; }
+        .text { color: #333; font-size: 0.95rem; line-height: 1.5; }
+
+        /* SVG Flowers - Nakapwesto sa baba at hindi nakaharang */
+        .flower-container {
+            display: flex; justify-content: space-around; width: 100%;
+            position: absolute; bottom: 5vh; left: 0; padding: 0 10px;
+        }
+        .flower-svg { width: 100px; height: 100px; }
+
+        .hint { color: #555; font-size: 0.85rem; margin-top: 15px; font-weight: 600; }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        
+        <!-- STEP 1 -->
+        <div id="stage-1" class="pop-in" onclick="showStage2()">
+            <div class="lid"></div>
+            <div class="box-body"><div class="heart-pink"></div></div>
+            <p class="hint">Click to open the gift... 🎁</p>
+        </div>
+
+        <!-- STEP 2 -->
+        <div id="stage-2" class="pop-in" onclick="showStage3()">
+            <div class="envelope"><div class="heart-white"></div></div>
+            <p class="hint">You have a letter. Open it... ✉️</p>
+        </div>
+
+        <!-- STEP 3 -->
+        <div id="stage-3" class="pop-in">
+            <div class="message-card">
+                <div class="header">To My Dearest<br>Sia 💖</div>
+                <div class="text">
+                    Every moment with you feels like a dream I never want to wake up from. 
+                    You've brought so much joy and light into my life, and I cherish every laugh, 
+                    every glance, and every quiet moment we share. I love you more than words 
+                    can express, Sia. You are my everything.<br><br>
+                    I promise to always be here for you, to support you, and to love you 
+                    unconditionally. I will never tire of waiting for you or taking care of you 
+                    – you deserve all the love and happiness in the world. I'm so grateful you're mine.
+                </div>
+            </div>
+
+            <!-- Dito ang mga bulaklak sa baba, buo at hindi nakaharang -->
+            <div class="flower-container">
+                <svg class="flower-svg" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="8" fill="#facc15" />
+                    <path d="M50 40 Q60 10 80 40 T50 60 Q20 90 20 60 T50 40" fill="#f87171" />
+                    <path d="M50 40 Q90 20 90 50 T60 70 Q30 100 40 65 T50 40" fill="#fb7185" />
+                    <path d="M50 40 Q10 20 10 50 T40 70 Q70 100 60 65 T50 40" fill="#f43f5e" />
+                    <rect x="48" y="60" width="4" height="40" fill="#4ade80" />
+                </svg>
+                <svg class="flower-svg" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="8" fill="#facc15" />
+                    <path d="M50 40 Q60 10 80 40 T50 60 Q20 90 20 60 T50 40" fill="#f87171" />
+                    <path d="M50 40 Q90 20 90 50 T60 70 Q30 100 40 65 T50 40" fill="#fb7185" />
+                    <path d="M50 40 Q10 20 10 50 T40 70 Q70 100 60 65 T50 40" fill="#f43f5e" />
+                    <rect x="48" y="60" width="4" height="40" fill="#4ade80" />
+                </svg>
+                <svg class="flower-svg" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="8" fill="#facc15" />
+                    <path d="M50 40 Q60 10 80 40 T50 60 Q20 90 20 60 T50 40" fill="#f87171" />
+                    <path d="M50 40 Q90 20 90 50 T60 70 Q30 100 40 65 T50 40" fill="#fb7185" />
+                    <path d="M50 40 Q10 20 10 50 T40 70 Q70 100 60 65 T50 40" fill="#f43f5e" />
+                    <rect x="48" y="60" width="4" height="40" fill="#4ade80" />
+                </svg>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function showStage2() {
+            document.getElementById('stage-1').style.display = 'none';
+            document.getElementById('stage-2').style.display = 'block';
+        }
+        function showStage3() {
+            document.getElementById('stage-2').style.display = 'none';
+            document.getElementById('stage-3').style.display = 'flex';
+        }
+    </script>
+
+</body>
+</html>
